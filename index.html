@@ -229,6 +229,9 @@
           <select class="form-select form-select-sm" id="filterZone" style="width: 130px;" onchange="handleGlobalFilterChange()">
             <option value="">Zone [ทั้งหมด]</option>
           </select>
+          <select class="form-select form-select-sm" id="filterBusinessUnit" style="width: 120px;" onchange="handleGlobalFilterChange()">
+            <option value="">BU [ทั้งหมด]</option>
+          </select>
           <select class="form-select form-select-sm" id="filterContractor" style="width: 140px;" onchange="handleGlobalFilterChange()">
             <option value="">Model [ทั้งหมด]</option>
           </select>
@@ -294,46 +297,39 @@
         <!-- DASHBOARD VIEW -->
         <div class="tab-pane fade show active" id="dashboard-view" role="tabpanel">
           <div class="row g-3 mb-4">
-            <div class="col-6 col-md-4 col-lg-2">
+            <div class="col-6 col-md-4 col-lg">
               <div class="kpi-card">
                 <div class="kpi-title">Total Projects</div>
                 <div class="kpi-value text-dark" id="kpiTotalProjects">0</div>
                 <small class="text-muted">โครงการทั้งหมด</small>
               </div>
             </div>
-            <div class="col-6 col-md-4 col-lg-2">
+            <div class="col-6 col-md-4 col-lg">
               <div class="kpi-card">
                 <div class="kpi-title">Evaluated</div>
                 <div class="kpi-value" style="color: var(--color-deep-blue);" id="kpiEvaluated">0</div>
                 <small class="text-muted">ประเมินเสร็จสิ้น (ครบ 4 ฝ่าย)</small>
               </div>
             </div>
-            <div class="col-6 col-md-4 col-lg-2">
+            <div class="col-6 col-md-4 col-lg">
               <div class="kpi-card">
                 <div class="kpi-title">Average Score</div>
                 <div class="kpi-value text-dark" id="kpiAvgScore">0.0%</div>
                 <small class="text-muted">คะแนนเฉลี่ยรวม</small>
               </div>
             </div>
-            <div class="col-6 col-md-4 col-lg-2">
+            <div class="col-6 col-md-4 col-lg">
               <div class="kpi-card">
                 <div class="kpi-title">Grade A/B</div>
                 <div class="kpi-value" style="color: var(--color-green);" id="kpiGradeAB">0</div>
                 <small class="text-muted">คุณภาพสูง</small>
               </div>
             </div>
-            <div class="col-6 col-md-4 col-lg-2">
+            <div class="col-6 col-md-4 col-lg">
               <div class="kpi-card">
                 <div class="kpi-title">Grade D/F</div>
                 <div class="kpi-value" style="color: var(--color-red-muted);" id="kpiGradeDF">0</div>
                 <small class="text-muted">เฝ้าระวัง / ปรับปรุง</small>
-              </div>
-            </div>
-            <div class="col-6 col-md-4 col-lg-2">
-              <div class="kpi-card">
-                <div class="kpi-title">Avg. Schedule Var.</div>
-                <div class="kpi-value" style="color: var(--color-amber);" id="kpiAvgVariance">-0.0 Days</div>
-                <small class="text-muted">การบริหารเวลา</small>
               </div>
             </div>
           </div>
@@ -364,15 +360,22 @@
             </div>
             <div class="col-12 col-lg-6">
               <div class="card card-custom h-100 p-3">
-                <h6 class="fw-bold text-dark mb-3"><i class="fa-solid fa-triangle-exclamation text-danger me-2"></i>⚠️ Need Attention</h6>
+                <h6 class="fw-bold text-dark mb-3"><i class="fa-solid fa-scale-balanced text-primary me-2"></i>เกณฑ์การตัดเกรด (Grading Criteria)</h6>
                 <div class="table-responsive">
                   <table class="table table-hover align-middle mb-0 fs-7">
                     <thead class="table-light">
-                      <tr><th>#</th><th>ชื่อผู้รับเหมา</th><th class="text-center">Avg. Delay</th><th class="text-center">Score (%)</th><th class="text-center">Grade</th></tr>
+                      <tr><th class="text-center">Grade</th><th>เกณฑ์คะแนน (Score Level)</th><th class="text-center">จำนวนโครงการ</th></tr>
                     </thead>
-                    <tbody id="needAttentionBody"></tbody>
+                    <tbody>
+                      <tr><td class="text-center"><span class="badge grade-A">A</span></td><td>ระดับ A : Score level ≥ 80%</td><td class="text-center fw-bold" id="gradeCountA">0</td></tr>
+                      <tr><td class="text-center"><span class="badge grade-B">B</span></td><td>ระดับ B : Score level 70% - 79%</td><td class="text-center fw-bold" id="gradeCountB">0</td></tr>
+                      <tr><td class="text-center"><span class="badge grade-C">C</span></td><td>ระดับ C : Score level 60% - 69%</td><td class="text-center fw-bold" id="gradeCountC">0</td></tr>
+                      <tr><td class="text-center"><span class="badge grade-D">D</span></td><td>ระดับ D : Score level 50% - 59%</td><td class="text-center fw-bold" id="gradeCountD">0</td></tr>
+                      <tr><td class="text-center"><span class="badge grade-F">F</span></td><td>ระดับ F : Score level &lt; 50%</td><td class="text-center fw-bold" id="gradeCountF">0</td></tr>
+                    </tbody>
                   </table>
                 </div>
+                <small class="text-muted mt-2 fs-8">จำนวนโครงการนับจากโครงการที่ประเมินครบ 4 ฝ่าย ตามตัวกรองด้านบน</small>
               </div>
             </div>
           </div>
@@ -906,9 +909,10 @@
     }
 
     function setupTopFilterDropdowns() {
-      const zoneSet = new Set(), modelSet = new Set(), contractorSet = new Set();
+      const zoneSet = new Set(), buSet = new Set(), modelSet = new Set(), contractorSet = new Set();
       projectsData.forEach(p => {
         if (p.zone) zoneSet.add(p.zone);
+        if (p.bu) buSet.add(p.bu);
         if (p.model) modelSet.add(p.model);
         if (p.contractor) contractorSet.add(p.contractor);
       });
@@ -919,6 +923,10 @@
 
       zoneSelect.innerHTML = `<option value="">Zone [ทั้งหมด]</option>`;
       zoneSet.forEach(z => zoneSelect.innerHTML += `<option value="${z}">${z}</option>`);
+
+      const buSelect = document.getElementById("filterBusinessUnit");
+      buSelect.innerHTML = `<option value="">BU [ทั้งหมด]</option>`;
+      Array.from(buSet).sort().forEach(b => buSelect.innerHTML += `<option value="${b}">${b}</option>`);
 
       modelSelect.innerHTML = `<option value="">Model [ทั้งหมด]</option>`;
       modelSet.forEach(m => modelSelect.innerHTML += `<option value="${m}">${m}</option>`);
@@ -931,6 +939,7 @@
 
     function getFilteredProjects() {
       const selectedZone = document.getElementById("filterZone").value;
+      const selectedBU = document.getElementById("filterBusinessUnit").value;
       const selectedModel = document.getElementById("filterContractor").value;
       const selectedContractor = document.getElementById("filterBU").value;
       const selectedGrade = document.getElementById("filterGrade").value;
@@ -940,6 +949,7 @@
         const gInfo = getGradeInfo(scoreInfo.rawScore);
 
         return (!selectedZone || prj.zone === selectedZone) &&
+               (!selectedBU || prj.bu === selectedBU) &&
                (!selectedModel || prj.model === selectedModel) &&
                (!selectedContractor || prj.contractor === selectedContractor) &&
                (!selectedGrade || gInfo.grade === selectedGrade);
@@ -976,7 +986,6 @@
       document.getElementById("kpiAvgScore").innerText = evaluatedCompletedCount > 0 ? (totalScoreSum / evaluatedCompletedCount).toFixed(1) + "%" : "0.0%";
       document.getElementById("kpiGradeAB").innerText = gradeABCount;
       document.getElementById("kpiGradeDF").innerText = gradeDFCount;
-      document.getElementById("kpiAvgVariance").innerText = "-2.5 Days";
     }
 
     // ฟังก์ชันสำหรับสลับแท็บด้านต่างๆ ของ Top Performers
@@ -1026,7 +1035,7 @@
       })).filter(c => c.count > 0);
 
       // Top Performers จัดอันดับตามหมวดหมู่ที่เลือก
-      const topSorted = [...list].sort((a, b) => b.avgCategoryScore - a.avgCategoryScore).slice(0, 5);
+      const topSorted = [...list].sort((a, b) => b.avgCategoryScore - a.avgCategoryScore).slice(0, 10);
       const topBody = document.getElementById("topPerformersBody");
       topBody.innerHTML = topSorted.length ? "" : `<tr><td colspan="5" class="text-center text-muted">ไม่มีข้อมูลที่ประเมินครบ 4 ฝ่าย</td></tr>`;
       topSorted.forEach((item, index) => {
@@ -1042,21 +1051,12 @@
         `;
       });
 
-      // Need Attention จัดอันดับตามภาพรวมผลการดำเนินงาน
-      const bottomSorted = [...list].sort((a, b) => a.avgOverallScore - b.avgOverallScore).slice(0, 5);
-      const needBody = document.getElementById("needAttentionBody");
-      needBody.innerHTML = bottomSorted.length ? "" : `<tr><td colspan="5" class="text-center text-muted">ไม่มีข้อมูลที่ประเมินครบ 4 ฝ่าย</td></tr>`;
-      bottomSorted.forEach((item, index) => {
-        const g = getGradeInfo(item.avgOverallScore);
-        needBody.innerHTML += `
-          <tr>
-            <td><b>${index + 1}</b></td>
-            <td class="fw-bold text-dark">${item.contractor}</td>
-            <td class="text-center text-danger">+${item.avgDelay} Days</td>
-            <td class="text-center fw-bold">${item.avgOverallScore.toFixed(1)}%</td>
-            <td class="text-center"><span class="badge ${g.class}">${g.grade}</span></td>
-          </tr>
-        `;
+      // เกณฑ์การตัดเกรด: นับจำนวนโครงการในแต่ละเกรด
+      const gradeCounts = { A: 0, B: 0, C: 0, D: 0, F: 0 };
+      completedData.forEach(p => { gradeCounts[getGradeInfo(calculateProjectScore(p).rawScore).grade]++; });
+      Object.keys(gradeCounts).forEach(k => {
+        const el = document.getElementById("gradeCount" + k);
+        if (el) el.innerText = gradeCounts[k];
       });
     }
 
@@ -1570,9 +1570,10 @@
     // ใช้ตัวกรอง Zone / Model / ผู้รับเหมา เดียวกับด้านบน (ไม่ใช้ตัวกรอง Grade เพราะสาขาที่ยังไม่ประเมินไม่มีเกรด)
     function getStatusScopeProjects() {
       const z = document.getElementById("filterZone").value;
+      const b = document.getElementById("filterBusinessUnit").value;
       const m = document.getElementById("filterContractor").value;
       const c = document.getElementById("filterBU").value;
-      return projectsData.filter(p => (!z || p.zone === z) && (!m || p.model === m) && (!c || p.contractor === c));
+      return projectsData.filter(p => (!z || p.zone === z) && (!b || p.bu === b) && (!m || p.model === m) && (!c || p.contractor === c));
     }
 
     // อ่านอีเมลผู้ประเมินฝ่าย BU จากคอลัมน์ MANAGER_BU_Region_EMAILS (sheet Projects)
