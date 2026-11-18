@@ -364,18 +364,46 @@
                 <div class="table-responsive">
                   <table class="table table-hover align-middle mb-0 fs-7">
                     <thead class="table-light">
-                      <tr><th class="text-center">Grade</th><th>เกณฑ์คะแนน (Score Level)</th><th class="text-center">จำนวนโครงการ</th></tr>
+                      <tr><th class="text-center">Grade</th><th>เกณฑ์คะแนน (Score Level)</th><th class="text-center">จำนวนสาขา</th></tr>
                     </thead>
                     <tbody>
-                      <tr><td class="text-center"><span class="badge grade-A">A</span></td><td>ระดับ A : Score level ≥ 80%</td><td class="text-center fw-bold" id="gradeCountA">0</td></tr>
-                      <tr><td class="text-center"><span class="badge grade-B">B</span></td><td>ระดับ B : Score level 70% - 79%</td><td class="text-center fw-bold" id="gradeCountB">0</td></tr>
-                      <tr><td class="text-center"><span class="badge grade-C">C</span></td><td>ระดับ C : Score level 60% - 69%</td><td class="text-center fw-bold" id="gradeCountC">0</td></tr>
-                      <tr><td class="text-center"><span class="badge grade-D">D</span></td><td>ระดับ D : Score level 50% - 59%</td><td class="text-center fw-bold" id="gradeCountD">0</td></tr>
-                      <tr><td class="text-center"><span class="badge grade-F">F</span></td><td>ระดับ F : Score level &lt; 50%</td><td class="text-center fw-bold" id="gradeCountF">0</td></tr>
+                      <tr style="cursor:pointer;" onclick="toggleGradeList('A')" title="คลิกเพื่อดูรายชื่อสาขา">
+                        <td class="text-center"><span class="badge grade-A">A</span></td>
+                        <td>ระดับ A : Score level ≥ 80%</td>
+                        <td class="text-center fw-bold"><span id="gradeCountA">0</span> <i class="fa-solid fa-chevron-down fs-8 text-muted ms-1"></i></td>
+                      </tr>
+                      <tr id="gradeList_A" class="d-none"><td colspan="3" class="bg-light"><div id="gradeListBody_A" style="max-height:150px; overflow-y:auto;"></div></td></tr>
+                      <tr style="cursor:pointer;" onclick="toggleGradeList('B')" title="คลิกเพื่อดูรายชื่อสาขา">
+                        <td class="text-center"><span class="badge grade-B">B</span></td>
+                        <td>ระดับ B : Score level 70% - 79%</td>
+                        <td class="text-center fw-bold"><span id="gradeCountB">0</span> <i class="fa-solid fa-chevron-down fs-8 text-muted ms-1"></i></td>
+                      </tr>
+                      <tr id="gradeList_B" class="d-none"><td colspan="3" class="bg-light"><div id="gradeListBody_B" style="max-height:150px; overflow-y:auto;"></div></td></tr>
+                      <tr style="cursor:pointer;" onclick="toggleGradeList('C')" title="คลิกเพื่อดูรายชื่อสาขา">
+                        <td class="text-center"><span class="badge grade-C">C</span></td>
+                        <td>ระดับ C : Score level 60% - 69%</td>
+                        <td class="text-center fw-bold"><span id="gradeCountC">0</span> <i class="fa-solid fa-chevron-down fs-8 text-muted ms-1"></i></td>
+                      </tr>
+                      <tr id="gradeList_C" class="d-none"><td colspan="3" class="bg-light"><div id="gradeListBody_C" style="max-height:150px; overflow-y:auto;"></div></td></tr>
+                      <tr style="cursor:pointer;" onclick="toggleGradeList('D')" title="คลิกเพื่อดูรายชื่อสาขา">
+                        <td class="text-center"><span class="badge grade-D">D</span></td>
+                        <td>ระดับ D : Score level 50% - 59%</td>
+                        <td class="text-center fw-bold"><span id="gradeCountD">0</span> <i class="fa-solid fa-chevron-down fs-8 text-muted ms-1"></i></td>
+                      </tr>
+                      <tr id="gradeList_D" class="d-none"><td colspan="3" class="bg-light"><div id="gradeListBody_D" style="max-height:150px; overflow-y:auto;"></div></td></tr>
+                      <tr style="cursor:pointer;" onclick="toggleGradeList('F')" title="คลิกเพื่อดูรายชื่อสาขา">
+                        <td class="text-center"><span class="badge grade-F">F</span></td>
+                        <td>ระดับ F : Score level &lt; 50%</td>
+                        <td class="text-center fw-bold"><span id="gradeCountF">0</span> <i class="fa-solid fa-chevron-down fs-8 text-muted ms-1"></i></td>
+                      </tr>
+                      <tr id="gradeList_F" class="d-none"><td colspan="3" class="bg-light"><div id="gradeListBody_F" style="max-height:150px; overflow-y:auto;"></div></td></tr>
+                      <tr class="table-light">
+                        <td></td><td class="fw-bold">รวมสาขาที่ประเมินครบ 4 ฝ่าย</td><td class="text-center fw-bold" id="gradeCountTotal">0</td>
+                      </tr>
                     </tbody>
                   </table>
                 </div>
-                <small class="text-muted mt-2 fs-8">จำนวนโครงการนับจากโครงการที่ประเมินครบ 4 ฝ่าย ตามตัวกรองด้านบน</small>
+                <small class="text-muted mt-2 fs-8">นับทีละ "สาขา" เฉพาะสาขาที่ประเมินครบ 4 ฝ่ายแล้ว ตามตัวกรองด้านบน · คลิกที่แถวเกรดเพื่อดูรายชื่อสาขา (ตารางด้านซ้ายจัดเกรดทีละผู้รับเหมาจากคะแนนเฉลี่ย จึงตัวเลขไม่เท่ากัน)</small>
               </div>
             </div>
           </div>
@@ -1051,13 +1079,30 @@
         `;
       });
 
-      // เกณฑ์การตัดเกรด: นับจำนวนโครงการในแต่ละเกรด
-      const gradeCounts = { A: 0, B: 0, C: 0, D: 0, F: 0 };
-      completedData.forEach(p => { gradeCounts[getGradeInfo(calculateProjectScore(p).rawScore).grade]++; });
-      Object.keys(gradeCounts).forEach(k => {
-        const el = document.getElementById("gradeCount" + k);
-        if (el) el.innerText = gradeCounts[k];
+      // เกณฑ์การตัดเกรด: นับจำนวน "สาขา" ที่ประเมินครบ 4 ฝ่ายในแต่ละเกรด
+      const buckets = { A: [], B: [], C: [], D: [], F: [] };
+      completedData.forEach(p => {
+        const raw = calculateProjectScore(p).rawScore;
+        buckets[getGradeInfo(raw).grade].push({ name: p.branchName || p.project_id, contractor: p.contractor, score: raw });
       });
+      Object.keys(buckets).forEach(g => {
+        const list = buckets[g].sort((x, y) => y.score - x.score);
+        const cnt = document.getElementById("gradeCount" + g);
+        if (cnt) cnt.innerText = list.length;
+        const body = document.getElementById("gradeListBody_" + g);
+        if (body) {
+          body.innerHTML = list.length
+            ? list.map(x => `<div class="fs-8 py-1 border-bottom">• ${escHtml(x.name)} <span class="text-muted">— ${escHtml(x.contractor)}</span> <b class="float-end">${x.score.toFixed(1)}%</b></div>`).join("")
+            : `<div class="fs-8 text-muted py-1">ไม่มีสาขาในเกรดนี้</div>`;
+        }
+      });
+      const tot = document.getElementById("gradeCountTotal");
+      if (tot) tot.innerText = completedData.length;
+    }
+
+    function toggleGradeList(g) {
+      const row = document.getElementById("gradeList_" + g);
+      if (row) row.classList.toggle("d-none");
     }
 
     function renderRankingChart(completedData) {
