@@ -197,7 +197,7 @@
       </div>
 
       <small class="text-muted d-block mt-3 fs-8">
-        <i class="fa-solid fa-lock me-1"></i>เฉพาะบุคลากรภายในองค์กร (@pt.co.th) เท่านั้น
+        <i class="fa-solid fa-lock me-1"></i>เฉพาะบุคลากรภายในองค์กร (@pt.co.th, @atlasenergy.co.th) เท่านั้น
       </small>
     </div>
   </div>
@@ -724,6 +724,14 @@
       }
     }
 
+    // โดเมนอีเมลที่อนุญาตให้เข้าสู่ระบบ (เพิ่มโดเมนใหม่ได้ที่นี่)
+    const ALLOWED_DOMAINS = ['pt.co.th', 'atlasenergy.co.th'];
+
+    function isAllowedEmail(email) {
+      const parts = String(email || '').toLowerCase().trim().split('@');
+      return parts.length === 2 && ALLOWED_DOMAINS.includes(parts[1]);
+    }
+
     function handleCredentialResponse(response) {
       const responsePayload = parseJwt(response.credential);
       if (!responsePayload) {
@@ -731,11 +739,10 @@
         return;
       }
 
-      const email = responsePayload.email;
-      const domain = email.split('@')[1];
+      const email = responsePayload.email || "";
 
-      if (domain !== 'pt.co.th') {
-        showLoginAlert("เข้าสู่ระบบไม่สำเร็จ: อนุญาตเฉพาะอีเมล @pt.co.th เท่านั้น");
+      if (!isAllowedEmail(email) || responsePayload.email_verified === false) {
+        showLoginAlert("เข้าสู่ระบบไม่สำเร็จ: อนุญาตเฉพาะอีเมล " + ALLOWED_DOMAINS.map(d => "@" + d).join(", ") + " เท่านั้น");
         if (typeof google !== 'undefined' && google.accounts && google.accounts.id) {
           google.accounts.id.revoke(email);
         }
@@ -763,7 +770,7 @@
       if (savedUser) {
         try {
           currentUser = JSON.parse(savedUser);
-          if (currentUser && currentUser.email && currentUser.email.endsWith("@pt.co.th")) {
+          if (currentUser && currentUser.email && isAllowedEmail(currentUser.email)) {
             loginSuccess();
             return;
           }
